@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#080b14">
+  <meta name="description" content="SHIV AI — your smart personal assistant. Ask anything in Hinglish.">
+  <title>SHIV AI — Personal Assistant</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand"><div class="brand-mark">S</div><div><b>SHIV AI</b><small>PERSONAL ASSISTANT</small></div></div>
+      <button class="new-chat" id="newChatBtn">＋ <span>New chat</span></button>
+      <div class="side-label">YOUR SPACE</div>
+      <button class="side-link active" id="homeBtn">⌂ <span>Assistant</span></button>
+      <button class="side-link" id="historyBtn">◷ <span>Chat history</span></button>
+      <button class="side-link" id="settingsBtn">⚙ <span>Settings</span></button>
+      <div class="side-bottom"><span class="online-dot"></span> Ready when you are</div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="icon-btn mobile-menu" id="menuBtn" aria-label="Open menu">☰</button>
+        <div class="top-title"><span class="status-dot"></span><b>SHIV AI</b><small>Smart mode · Hinglish</small></div>
+        <button class="icon-btn" id="topSettingsBtn" aria-label="Settings">⚙</button>
+      </header>
+
+      <section class="chat-view" id="chatView">
+        <div class="welcome" id="welcome">
+          <div class="orb"><div class="orb-core">S</div></div>
+          <p class="eyebrow">YOUR EVERYDAY AI COMPANION</p>
+          <h1>Hey! Main <span>SHIV AI</span> hoon.</h1>
+          <p class="welcome-copy">Kuch bhi poochho — casual doubts, learning, ideas, planning ya daily help. Let's figure it out together.</p>
+          <div class="suggestions">
+            <button class="suggestion" data-prompt="Aaj ke liye ek productive daily routine banao.">✦ <span>Plan my day</span></button>
+            <button class="suggestion" data-prompt="Mujhe simple words mein compound interest samjhao.">▤ <span>Explain something</span></button>
+            <button class="suggestion" data-prompt="Mere liye ek practical weekend plan suggest karo.">☼ <span>Weekend ideas</span></button>
+            <button class="suggestion" data-prompt="Mujhe confidence improve karne ke 3 practical steps batao.">↗ <span>Self improvement</span></button>
+          </div>
+        </div>
+        <div class="messages" id="messages" aria-live="polite"></div>
+      </section>
+
+      <section class="composer-wrap">
+        <div class="composer" id="composer">
+          <textarea id="messageInput" rows="1" placeholder="Ask SHIV AI anything..." aria-label="Message SHIV AI"></textarea>
+          <div class="composer-actions">
+            <div class="left-actions">
+              <button class="mini-btn" id="micBtn" title="Speak your message" aria-label="Voice input">🎙</button>
+              <span class="hint" id="voiceHint">Voice + text</span>
+            </div>
+            <button class="send-btn" id="sendBtn" aria-label="Send message">↑</button>
+          </div>
+        </div>
+        <p class="disclaimer">SHIV AI can make mistakes. Verify important information.</p>
+      </section>
+    </main>
+  </div>
+
+  <div class="overlay" id="overlay"></div>
+  <section class="panel" id="historyPanel" aria-label="Chat history">
+    <div class="panel-head"><div><h2>Chat history</h2><p>Your chats on this device</p></div><button class="icon-btn close-panel" data-close>✕</button></div>
+    <div id="historyList" class="history-list"></div>
+    <div class="panel-footer"><button class="text-danger" id="clearHistoryBtn">Clear all history</button><button class="outline-btn" id="exportBtn">Export chats</button></div>
+  </section>
+  <section class="panel" id="settingsPanel" aria-label="Settings">
+    <div class="panel-head"><div><h2>Settings</h2><p>Make SHIV AI yours</p></div><button class="icon-btn close-panel" data-close>✕</button></div>
+    <label class="field-label" for="apiUrl">AI backend URL</label>
+    <input class="field" id="apiUrl" placeholder="https://your-worker.workers.dev">
+    <label class="field-label" for="accessCode">App access code</label>
+    <input class="field" id="accessCode" type="password" placeholder="Your private access code">
+    <p class="field-help">Access code is stored on this device. Never enter your OpenAI API key here.</p>
+    <label class="field-label" for="assistantStyle">Assistant style</label>
+    <select class="field" id="assistantStyle"><option value="smart">Smart — clear, friendly, practical</option><option value="concise">Short and direct</option><option value="detailed">Detailed explanations</option></select>
+    <label class="toggle-row"><span><b>Speak answers aloud</b><small>Read replies using your phone voice</small></span><input type="checkbox" id="speakReplies"></label>
+    <label class="toggle-row"><span><b>Hinglish responses</b><small>Hindi + English, natural and easy</small></span><input type="checkbox" id="hinglish" checked></label>
+    <button class="primary-btn full" id="saveSettingsBtn">Save settings</button>
+    <div class="security-note">🔒 Your OpenAI key stays on the backend server. Chat history is stored locally in this browser.</div>
+    <a class="docs-link" href="https://platform.openai.com/api-keys" target="_blank" rel="noopener">OpenAI API key dashboard ↗</a>
+  </section>
+
+  <script src="./config.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
